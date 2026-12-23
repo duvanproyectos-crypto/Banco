@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowLeft, UserRound } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { Button, Logo } from '../components/ui'
 import { useBank } from '../context/BankContext'
-import { DEMO_USER } from '../data/mock'
 
 export default function Login() {
   const { signIn, isAuthenticated } = useBank()
@@ -52,7 +51,7 @@ export default function Login() {
     <div className="flex min-h-screen flex-col bg-canvas">
       <header className="bg-wine-900">
         <div className="container-ns flex h-16 items-center justify-between">
-          <Link to="/" aria-label="Northstar Banking — inicio">
+          <Link to="/" aria-label="Demo Bank — inicio">
             <Logo />
           </Link>
 
@@ -82,23 +81,6 @@ export default function Login() {
             </div>
 
             <div className="space-y-5 px-6 py-6 sm:px-8" aria-busy={loading}>
-
-              {/* Información del usuario */}
-              <div className="flex items-center gap-4 rounded-card border border-line-soft p-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-claret-50 text-claret-600">
-                  <UserRound className="size-6" />
-                </span>
-
-                <div className="min-w-0">
-                  <p className="font-semibold text-ink">
-                    {DEMO_USER.firstName} {DEMO_USER.lastName}
-                  </p>
-
-                  <p className="text-sm text-muted">
-                    Cuenta personal
-                  </p>
-                </div>
-              </div>
 
               {/* Campos de acceso */}
               <form onSubmit={enter} className="space-y-4">
@@ -179,9 +161,9 @@ export default function Login() {
                     : 'Cargando cuentas...'}
                 </div>
               )}
+
             </div>
           </div>
-
         </div>
       </main>
     </div>
