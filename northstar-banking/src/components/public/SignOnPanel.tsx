@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ShieldCheck, UserRound } from 'lucide-react'
-import { Button } from '../ui'
+import { ButtonLink } from '../ui'
 import { useBank } from '../../context/BankContext'
 import { greeting } from '../../lib/format'
 import { DEMO_USER } from '../../data/mock'
@@ -40,17 +40,15 @@ export function SignOnPanel() {
         )}
 
         <div className="mt-4">
-          <Button
-            asChild
+          <ButtonLink
+            to={isAuthenticated ? '/app' : '/login'}
             className="w-full"
             size="md"
           >
-            <Link to={isAuthenticated ? '/app' : '/login'}>
-              {isAuthenticated
-                ? tr('Go to my accounts', 'Ir a mis cuentas')
-                : tr('Sign in', 'Iniciar sesión')}
-            </Link>
-          </Button>
+            {isAuthenticated
+              ? tr('Go to my accounts', 'Ir a mis cuentas')
+              : tr('Sign in', 'Iniciar sesión')}
+          </ButtonLink>
         </div>
       </div>
 
