@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowLeft, Info, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, UserRound } from 'lucide-react'
 import { Button, Logo } from '../components/ui'
 import { useBank } from '../context/BankContext'
+import { DEMO_USER } from '../data/mock'
 
 export default function Login() {
   const { signIn, isAuthenticated } = useBank()
@@ -51,7 +52,7 @@ export default function Login() {
     <div className="flex min-h-screen flex-col bg-canvas">
       <header className="bg-wine-900">
         <div className="container-ns flex h-16 items-center justify-between">
-          <Link to="/" aria-label="Demo Bank — inicio">
+          <Link to="/" aria-label="Northstar Banking — inicio">
             <Logo />
           </Link>
 
@@ -66,7 +67,7 @@ export default function Login() {
       </header>
 
       <main className="flex flex-1 items-start justify-center px-4 py-10 sm:py-16">
-        <div className="grid w-full max-w-4xl gap-6 md:grid-cols-[1fr_320px]">
+        <div className="w-full max-w-lg">
 
           {/* Formulario de inicio de sesión */}
           <div className="rounded-card bg-white shadow-raised">
@@ -81,6 +82,23 @@ export default function Login() {
             </div>
 
             <div className="space-y-5 px-6 py-6 sm:px-8" aria-busy={loading}>
+
+              {/* Información del usuario */}
+              <div className="flex items-center gap-4 rounded-card border border-line-soft p-4">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-claret-50 text-claret-600">
+                  <UserRound className="size-6" />
+                </span>
+
+                <div className="min-w-0">
+                  <p className="font-semibold text-ink">
+                    {DEMO_USER.firstName} {DEMO_USER.lastName}
+                  </p>
+
+                  <p className="text-sm text-muted">
+                    Cuenta personal
+                  </p>
+                </div>
+              </div>
 
               {/* Campos de acceso */}
               <form onSubmit={enter} className="space-y-4">
@@ -164,36 +182,6 @@ export default function Login() {
             </div>
           </div>
 
-          {/* Información lateral */}
-          <aside className="space-y-4">
-
-            <div className="rounded-card border border-dashed border-claret-500 bg-claret-50 p-5">
-              <p className="flex items-center gap-2 font-semibold text-claret-700">
-                <Info className="size-5" />
-                Información
-              </p>
-
-              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
-                <li>Accede con tu usuario y contraseña.</li>
-                <li>Los movimientos son simulados.</li>
-                <li>Los datos pertenecen a una demo.</li>
-              </ul>
-            </div>
-
-            <div className="rounded-card bg-white p-5 shadow-card">
-              <p className="flex items-center gap-2 font-semibold text-ink">
-                <ShieldCheck className="size-5 text-claret-600" />
-                Seguridad
-              </p>
-
-              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
-                <li>El acceso requiere credenciales válidas.</li>
-                <li>La sesión se guarda en esta pestaña.</li>
-                <li>La información es ficticia.</li>
-              </ul>
-            </div>
-
-          </aside>
         </div>
       </main>
     </div>
