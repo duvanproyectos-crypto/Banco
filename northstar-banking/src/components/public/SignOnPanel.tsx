@@ -1,7 +1,6 @@
-
 import { Link } from 'react-router-dom'
 import { ShieldCheck, UserRound } from 'lucide-react'
-import { Button } from '../ui'
+import { ButtonLink } from '../ui'
 import { useBank } from '../../context/BankContext'
 import { greeting } from '../../lib/format'
 import { DEMO_USER } from '../../data/mock'
@@ -24,34 +23,30 @@ export function SignOnPanel() {
           )}
         </p>
 
-        {isAuthenticated && (
-          <div className="mt-4 flex items-center gap-3 rounded-md border border-dashed border-claret-500/60 bg-claret-50 px-3 py-2.5">
-            <UserRound className="size-5 text-claret-600" />
+        <div className="mt-4 flex items-center gap-3 rounded-md border border-dashed border-claret-500/60 bg-claret-50 px-3 py-2.5">
+          <UserRound className="size-5 text-claret-600" />
 
-            <div className="text-sm">
-              <p className="font-semibold text-ink">
-                {tr('Account holder', 'Titular de la cuenta')}
-              </p>
+          <div className="text-sm">
+            <p className="font-semibold text-ink">
+              {tr('Account holder', 'Titular de la cuenta')}
+            </p>
 
-              <p className="text-muted">
-                {DEMO_USER.firstName} {DEMO_USER.lastName}
-              </p>
-            </div>
+            <p className="text-muted">
+              {DEMO_USER.firstName} {DEMO_USER.lastName}
+            </p>
           </div>
-        )}
+        </div>
 
         <div className="mt-4">
-          <Button
-            asChild
+          <ButtonLink
+            to={isAuthenticated ? '/app' : '/login'}
             className="w-full"
             size="md"
           >
-            <Link to={isAuthenticated ? '/app' : '/login'}>
-              {isAuthenticated
-                ? tr('Go to my accounts', 'Ir a mis cuentas')
-                : tr('Sign in', 'Iniciar sesión')}
-            </Link>
-          </Button>
+            {isAuthenticated
+              ? tr('Go to my accounts', 'Ir a mis cuentas')
+              : tr('Sign in', 'Iniciar sesión')}
+          </ButtonLink>
         </div>
       </div>
 

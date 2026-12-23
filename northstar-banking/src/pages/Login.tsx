@@ -1,9 +1,9 @@
-
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowLeft, Info, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, Info, ShieldCheck, UserRound } from 'lucide-react'
 import { Button, Logo } from '../components/ui'
 import { useBank } from '../context/BankContext'
+import { DEMO_USER, DEMO_USERNAME, DEMO_PASSWORD } from '../data/mock'
 import { tr } from '../i18n'
 
 export default function Login() {
@@ -26,8 +26,8 @@ export default function Login() {
     e.preventDefault()
     setError('')
 
-    if (username !== 'delia.ramos' || password !== 'delia1045') {
-      setError('Usuario o contraseña incorrectos.')
+    if (username !== DEMO_USERNAME || password !== DEMO_PASSWORD) {
+      setError(tr('Incorrect username or password.', 'Usuario o contraseña incorrectos.'))
       return
     }
 
@@ -42,7 +42,7 @@ export default function Login() {
         navigate(from, { replace: true })
       } else {
         setStage(null)
-        setError('No fue posible iniciar sesión.')
+        setError(tr('Unable to sign in.', 'No fue posible iniciar sesión.'))
       }
     }, 1200)
   }
@@ -53,7 +53,7 @@ export default function Login() {
     <div className="flex min-h-screen flex-col bg-canvas">
       <header className="bg-wine-900">
         <div className="container-ns flex h-16 items-center justify-between">
-          <Link to="/" aria-label="Demo Bank — inicio">
+          <Link to="/" aria-label={tr('Wells Fargo — home', 'Wells Fargo — inicio')}>
             <Logo />
           </Link>
 
@@ -62,7 +62,7 @@ export default function Login() {
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/90 hover:text-white"
           >
             <ArrowLeft className="size-4" />
-            Volver al inicio
+            {tr('Back to home', 'Volver al inicio')}
           </Link>
         </div>
       </header>
@@ -74,15 +74,32 @@ export default function Login() {
           <div className="rounded-card bg-white shadow-raised">
             <div className="border-b border-line-soft px-6 py-5 sm:px-8">
               <h1 className="text-2xl font-semibold text-ink">
-                Iniciar sesión
+                {tr('Sign in', 'Iniciar sesión')}
               </h1>
 
               <p className="mt-1 text-sm text-muted">
-                Ingresa tus credenciales para acceder a tu cuenta.
+                {tr('Enter your credentials to access your account.', 'Ingresa tus credenciales para acceder a tu cuenta.')}
               </p>
             </div>
 
             <div className="space-y-5 px-6 py-6 sm:px-8" aria-busy={loading}>
+
+              {/* Información del usuario */}
+              <div className="flex items-center gap-4 rounded-card border border-line-soft p-4">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-claret-50 text-claret-600">
+                  <UserRound className="size-6" />
+                </span>
+
+                <div className="min-w-0">
+                  <p className="font-semibold text-ink">
+                    {DEMO_USER.firstName} {DEMO_USER.lastName}
+                  </p>
+
+                  <p className="text-sm text-muted">
+                    {tr('Personal account', 'Cuenta personal')}
+                  </p>
+                </div>
+              </div>
 
               {/* Campos de acceso */}
               <form onSubmit={enter} className="space-y-4">
@@ -92,7 +109,7 @@ export default function Login() {
                     htmlFor="username"
                     className="mb-1 block text-sm font-semibold text-ink"
                   >
-                    Usuario
+                    {tr('Username', 'Usuario')}
                   </label>
 
                   <input
@@ -100,7 +117,7 @@ export default function Login() {
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    placeholder="Ingresa tu usuario"
+                    placeholder={tr('Enter your username', 'Ingresa tu usuario')}
                     autoComplete="username"
                     required
                     disabled={loading}
@@ -113,7 +130,7 @@ export default function Login() {
                     htmlFor="password"
                     className="mb-1 block text-sm font-semibold text-ink"
                   >
-                    Contraseña
+                    {tr('Password', 'Contraseña')}
                   </label>
 
                   <input
@@ -121,7 +138,7 @@ export default function Login() {
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Ingresa tu contraseña"
+                    placeholder={tr('Enter your password', 'Ingresa tu contraseña')}
                     autoComplete="current-password"
                     required
                     disabled={loading}
@@ -143,7 +160,7 @@ export default function Login() {
                   loading={loading}
                   disabled={loading}
                 >
-                  Iniciar sesión
+                  {tr('Sign in', 'Iniciar sesión')}
                 </Button>
               </form>
 
@@ -159,8 +176,8 @@ export default function Login() {
                   </span>
 
                   {stage === 'start'
-                    ? 'Preparando la sesión...'
-                    : 'Cargando cuentas...'}
+                    ? tr('Preparing your session…', 'Preparando la sesión...')
+                    : tr('Loading accounts…', 'Cargando cuentas...')}
                 </div>
               )}
             </div>
@@ -172,26 +189,26 @@ export default function Login() {
             <div className="rounded-card border border-dashed border-claret-500 bg-claret-50 p-5">
               <p className="flex items-center gap-2 font-semibold text-claret-700">
                 <Info className="size-5" />
-                Información
+                {tr('Information', 'Información')}
               </p>
 
               <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
-                <li>Accede con tu usuario y contraseña.</li>
-                <li>Los movimientos son simulados.</li>
-                <li>Los datos pertenecen a una demo.</li>
+                <li>{tr('Sign in with your username and password.', 'Accede con tu usuario y contraseña.')}</li>
+                <li>{tr('Transactions are simulated.', 'Los movimientos son simulados.')}</li>
+                <li>{tr('The data belongs to a demo.', 'Los datos pertenecen a una demo.')}</li>
               </ul>
             </div>
 
             <div className="rounded-card bg-white p-5 shadow-card">
               <p className="flex items-center gap-2 font-semibold text-ink">
                 <ShieldCheck className="size-5 text-claret-600" />
-                Seguridad
+                {tr('Security', 'Seguridad')}
               </p>
 
               <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
-                <li>El acceso requiere credenciales válidas.</li>
-                <li>La sesión se guarda en esta pestaña.</li>
-                <li>La información es ficticia.</li>
+                <li>{tr('Access requires valid credentials.', 'El acceso requiere credenciales válidas.')}</li>
+                <li>{tr('The session is stored in this tab.', 'La sesión se guarda en esta pestaña.')}</li>
+                <li>{tr('The information is fictitious.', 'La información es ficticia.')}</li>
               </ul>
             </div>
 
