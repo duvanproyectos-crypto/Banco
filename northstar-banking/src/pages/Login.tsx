@@ -3,7 +3,6 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Info, ShieldCheck } from 'lucide-react'
 import { Button, Logo } from '../components/ui'
 import { useBank } from '../context/BankContext'
-import { tr } from '../i18n'
 
 export default function Login() {
   const { signIn, isAuthenticated } = useBank()
